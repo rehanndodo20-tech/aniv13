@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love System 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:'Courier New', monospace;
+text-align:center;
+background:linear-gradient(135deg,#ffb6c1,#ff69b4,#ff85a2);
+background-size:400% 400%;
+animation:bgmove 12s ease infinite;
+overflow:hidden;
+color:white;
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+#loading{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+#main{display:none;padding:20px;}
+
+.question-box{
+background:white;
+color:#ff4b6e;
+padding:20px;
+border-radius:20px;
+max-width:350px;
+margin:auto;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.option{background:#ff4b6e;color:white;}
+#noBtn{background:white;color:#ff4b6e;position:absolute;}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+.letter{
+background:#fff0f5;
+color:#ff1493;
+padding:25px;
+border-radius:15px;
+max-width:350px;
+margin:20px auto;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+display:none;
+}
+
+.love{
+position:fixed;
+top:-10px;
+font-size:24px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{transform:translateY(100vh);opacity:0;}
+}
+
+/* PASSWORD */
+#passwordInput{
+padding:10px;
+border-radius:10px;
+border:none;
+text-align:center;
+}
+
+/* ENVELOPE */
+.envelope{
+width:200px;
+height:120px;
+background:#ff4b6e;
+margin:20px auto;
+position:relative;
+cursor:pointer;
+display:none;
+border-radius:10px;
+}
+
+.flap{
+width:200px;
+height:100px;
+background:#ff69b4;
+position:absolute;
+top:0;
+left:0;
+transform-origin:top;
+transition:transform 1s ease;
+border-radius:10px 10px 0 0;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+footer{
+position:fixed;
+bottom:10px;
+width:100%;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="loading">
+<h3>Enter Love Password 💖</h3>
+<input type="password" id="passwordInput" placeholder="Nama lengkap kamu">
+<br><br>
+<button onclick="checkPassword()">Unlock</button>
+<p id="passError"></p>
+<div id="loadingText" style="margin-top:20px;"></div>
+</div>
+
+<div id="main">
+
+<h2>Happy 2nd Anniversary 💕</h2>
+<h3>Winda Claudia Febrianti</h3>
+
+<div class="envelope" id="envelope" onclick="openEnvelope()">
+<div class="flap"></div>
+</div>
+
+<div class="letter" id="openingLetter">
+<p id="openingText"></p>
+</div>
+
+<p id="days"></p>
+<h3>Skor Kamu: <span id="score">0</span> / 100 💯</h3>
+
+<div class="question-box">
+<h3 id="question"></h3>
+<div id="options"></div>
+</div>
+
+<h3 id="ending"></h3>
+
+</div>
+
+<footer>
+🏆 Developer of the Year for Girlfriend 💕<br>
+Powered by Raihan Nadir Widodo
+</footer>
+
+<canvas id="confetti"></canvas>
+
+<audio id="beep">
+<source src="https://www.soundjay.com/button/beep-07.wav">
+</audio>
+
+<script>
+
+/* PASSWORD */
+function checkPassword(){
+let input=document.getElementById("passwordInput").value.toLowerCase();
+if(input==="winda claudia febrianti"){
+startLoading();
+}else{
+document.getElementById("passError").innerText="Password salah sayang 😜";
+}
+}
+
+/* LOADING SYSTEM */
+let loadMsg=[
+"Initializing Love System...",
+"Loading Memories...",
+"Connecting to Love Server..."
+];
+
+let loadIndex=0;
+
+function startLoading(){
+document.getElementById("passwordInput").style.display="none";
+document.querySelector("#loading button").style.display="none";
+document.getElementById("passError").innerText="";
+loadingAnim();
+}
+
+function loadingAnim(){
+if(loadIndex<loadMsg.length){
+document.getElementById("loadingText").innerHTML=loadMsg[loadIndex];
+loadIndex++;
+setTimeout(loadingAnim,1500);
+}else{
+document.getElementById("loading").style.display="none";
+document.getElementById("main").style.display="block";
+document.getElementById("envelope").style.display="block";
+}
+}
+
+/* ENVELOPE */
+function openEnvelope(){
+let env=document.getElementById("envelope");
+env.classList.add("open");
+setTimeout(()=>{
+env.style.display="none";
+typeOpening();
+loadQuestion();
+},1000);
+}
+
+/* HITUNG HARI */
+const startDate=new Date("2024-10-25T00:00:00");
+const today=new Date();
+const diffDays=Math.floor((today-startDate)/(1000*60*60*24));
+document.getElementById("days").innerHTML=
+"Kita sudah bersama selama <b>"+diffDays+" hari</b> ❤️";
+
+/* PESAN AWAL */
+let openingMessage="Makasih ya sayangkuu udah mau sama aku terus. Aku bersyukur banget bisa sama kamu. Kamu sumber kebahagiaan aku ❤️";
+let openIndex=0;
+
+function typeOpening(){
+document.getElementById("openingLetter").style.display="block";
+if(openIndex<openingMessage.length){
+document.getElementById("openingText").innerHTML+=openingMessage.charAt(openIndex);
+document.getElementById("beep").play();
+openIndex++;
+setTimeout(typeOpening,40);
+}
+}
+
+/* QUIZ */
+const quiz=[
+{q:"Dimana tempat pertama kali jalan?",a:["Mall","Tukang Pecel","Cafe","Bioskop"],correct:"Tukang Pecel"},
+{q:"Siapa yang gengsian?",a:["Raihan","Winda","Jeno","Temen Kamu"],correct:"Winda"},
+{q:"Siapa yang lebih ganteng dari Jeno?",a:["Raihan Nadir Widodo","Tetangga","Artis Korea","Gak Ada"],correct:"Raihan Nadir Widodo"},
+{q:"Siapa orang paling ganteng?",a:["Raihan Nadir Widodo","Jeno","Pacarnya Jeno","Google"],correct:"Raihan Nadir Widodo"},
+{q:"Apakah kamu mau sama aku terus?",a:["YES 💕","NO 😝"],correct:"YES 💕",final:true}
+];
+
+let current=0;
+let score=0;
+
+function loadQuestion(){
+const q=quiz[current];
+document.getElementById("question").innerText=q.q;
+const optionsDiv=document.getElementById("options");
+optionsDiv.innerHTML="";
+
+q.a.forEach(opt=>{
+let btn=document.createElement("button");
+btn.innerText=opt;
+btn.classList.add("option");
+
+if(q.final && opt==="NO 😝"){
+btn.id="noBtn";
+btn.onmouseover=moveNo;
+}else{
+btn.onclick=()=>checkAnswer(opt);
+}
+optionsDiv.appendChild(btn);
+});
+}
+
+function checkAnswer(answer){
+if(answer===quiz[current].correct){
+score+=25;
+document.getElementById("score").innerText=score;
+
+if(quiz[current].final){
+endProgram();
+}else{
+alert("Benarrr sayangg 💖");
+current++;
+loadQuestion();
+}
+}else{
+alert("Salahhh 😜 coba lagi yaa");
+}
+}
+
+function moveNo(){
+const btn=document.getElementById("noBtn");
+btn.style.top=Math.random()*70+"%";
+btn.style.left=Math.random()*70+"%";
+}
+
+/* END */
+function endProgram(){
+document.querySelector(".question-box").style.display="none";
+document.getElementById("ending").innerHTML=
+"<h2>The program is finished, but my love for you never ends.</h2>";
+startConfetti();
+loveRain();
+}
+
+/* LOVE RAIN */
+function loveRain(){
+for(let i=0;i<40;i++){
+let love=document.createElement("div");
+love.classList.add("love");
+love.innerHTML="❤️";
+love.style.left=Math.random()*100+"vw";
+love.style.animationDuration=(Math.random()*2+3)+"s";
+document.body.appendChild(love);
+setTimeout(()=>{love.remove();},5000);
+}
+}
+
+/* CONFETTI */
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let pieces=[];
+function startConfetti(){
+for(let i=0;i<120;i++){
+pieces.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*6+4});
+}
+drawConfetti();
+}
+function drawConfetti(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="white";
+pieces.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+p.y+=3;
+if(p.y>canvas.height)p.y=0;
+});
+requestAnimationFrame(drawConfetti);
+}
+</script>
+
+</body>
+</html>
